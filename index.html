@@ -1,41 +1,107 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zalbie</title>
-<meta name="description" content="Slamorb, olahraga arena 3D dari Zalbie Games. Segera hadir di Android.">
+<meta name="description" content="Slamorb, a 3D arena sport from Zalbie Games. Coming soon to Android.">
 <link rel="icon" href="/img/zalbie.svg">
+<link rel="alternate" hreflang="en" href="https://zalbie-id.github.io/">
+<link rel="alternate" hreflang="id" href="https://zalbie-id.github.io/id/">
 <style>
-*{box-sizing:border-box}
-:root{color-scheme:dark}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#1E2440;color:#fff6e9;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header,main,footer{width:100%;max-width:72rem;margin:0 auto;padding:1.5rem max(1.1rem,4vw)}
-header img{display:block;height:3.5rem;width:auto}
-main{flex:1;display:grid;gap:2rem;align-items:center}
-main>img{display:block;width:100%;height:auto;border-radius:1rem}
-h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.08;margin:0 0 1rem;text-wrap:balance}
-p{margin:0 0 1rem;max-width:34rem}
-.en{color:#b9bfd6}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(/font/fredoka-700.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#1e2440;color:#fff6e9;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img,video{display:block;max-width:100%}
 a{color:#ffc145;text-underline-offset:.2em}
-.games{display:block;height:4.5rem;width:auto;margin:0 0 1.25rem -.6rem}
-main a,footer a{display:inline-block;padding:.6rem 0}
-footer{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;align-items:center;padding-bottom:2rem}
-@media(min-width:50rem){main{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3.5rem}}
+:focus-visible{outline:3px solid #ffc145;outline-offset:3px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.5rem)}h2{font-size:clamp(1.8rem,4.2vw,2.75rem)}h3{font-size:1.25rem}
+p{margin:0;max-width:38rem}
+.w{width:100%;max-width:76rem;margin:0 auto;padding-inline:max(1.1rem,4vw)}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+header{background:#1e2440}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:.7rem}
+header img{height:3rem;width:auto}header a{color:#fff6e9;padding:.6rem 0}
+.hero{position:relative;padding:0 0 clamp(2.5rem,5vw,4rem);background:#0d1122}
+.hero>img{width:100%;height:clamp(24rem,76vh,46rem);object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.hero .w{position:relative;margin-top:-6rem}
+.hero p{margin:1rem 0 1.5rem;font-size:1.15rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center}
+.btn{background:#ffc145;color:#1e2440;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:2rem}
+.tr{background:#0d1122;padding-top:0}.tr video{width:100%;aspect-ratio:16/9;border-radius:1rem;background:#000}
+.moves,.teams,.arenas{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.5rem}
+.moves{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.moves video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.75rem;margin-bottom:.9rem}
+.moves p{margin-top:.3rem}
+.coral{background:#ff6b4a;color:#1e2440}
+.teamband{background:#12172c}.teamband h2+p,.modes h2+p{margin-top:.75rem}
+.teams{grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.teams img{width:100%;height:auto;border-radius:.75rem;border-bottom:5px solid var(--c);margin-bottom:.5rem}
+.teams b{color:var(--c);line-height:1.2;display:block}
+.arenas{grid-template-columns:repeat(6,1fr);gap:1rem}
+.arenas li{grid-column:span 2;position:relative;border-radius:.75rem;overflow:hidden}.arenas li:nth-child(-n+2){grid-column:span 3}
+.arenas img{width:100%;height:100%;min-height:12rem;object-fit:cover}
+.arenas div{position:absolute;inset:auto 0 0;padding:3rem 1rem .9rem;background:linear-gradient(transparent,#0d1122e6)}
+.teal{background:#0b6f64}.modes{display:grid;gap:2.5rem;align-items:center}
+.modes img{width:100%;height:auto;border-radius:1rem}
+dl{margin:1.5rem 0;display:grid;gap:.8rem}dt{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:1.15rem;color:#ffd98a}dd{margin:0}
+footer{background:#12172c;padding-block:3rem}
+footer .w{display:flex;flex-wrap:wrap;gap:1.5rem 4rem;align-items:center}footer img{height:5rem;width:auto}footer a{display:inline-block;padding:.45rem 0}
+@media(min-width:56rem){.modes{grid-template-columns:1fr 1fr;gap:4rem}}
+@media(max-width:56rem){.teams{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:36rem){.hero>img{height:26rem}.hero .w{margin-top:-4rem}.teams{grid-template-columns:repeat(2,1fr)}.arenas li,.arenas li:nth-child(-n+2){grid-column:span 6}.arenas img{min-height:0;height:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><img src="/img/zalbie-logo.svg" alt="Zalbie" width="161" height="56"></header>
+<header><div class="w"><a href="/"><img src="/img/zalbie-logo.svg" alt="Zalbie" width="149" height="52"></a><a href="/id/" lang="id" hreflang="id">Bahasa Indonesia</a></div></header>
 <main>
-<img src="/img/slamorb.jpg" alt="Empat petarung Slamorb memperebutkan orb di tengah arena" width="1200" height="900">
-<div>
-<img class="games" src="/img/zalbie-games-logo.svg" alt="Zalbie Games" width="182" height="72">
-<h1>Slamorb segera hadir di Android</h1>
-<p>Olahraga arena 3D dengan petarung berbaju zirah. Rebut orb, terbang dengan jetpack, lalu slam. Main sendiri atau bersama teman lewat WiFi.</p>
-<p class="en" lang="en">Slamorb, a 3D arena sport with armored fighters, is coming to Android. Play alone or with friends over WiFi.</p>
-<a href="/games/slamorb/privacy/">Kebijakan privasi Slamorb · <span lang="en">Privacy policy</span></a>
-</div>
+<section class="hero">
+<img src="/img/slamorb.jpg" alt="Four Slamorb fighters clash over the orb in the arena" width="2000" height="1125">
+<div class="w"><h1>Grab the orb. Fly. Slam.</h1><p>Slamorb is a 3D arena sport with armored fighters. Two teams, one glowing orb and a small, high hole in the rival’s wall.</p><div class="row"><a class="btn" href="#trailer">Watch the trailer</a><b>Coming soon to Android</b></div></div>
+</section>
+<section class="tr" id="trailer"><div class="w"><video src="/video/trailer.mp4" poster="/video/trailer.jpg" controls playsinline preload="none" aria-label="Slamorb trailer"></video></div></section>
+<section class="coral"><div class="w"><h2>Four ways to turn a match</h2><ul class="moves">
+<li><video src="/video/slam.mp4" poster="/video/slam.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><h3>Slam</h3><p>Fly to the hole and slam the orb in for two points.</p></li>
+<li><video src="/video/jet.mp4" poster="/video/jet.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><h3>Jetpack</h3><p>Hold jump to take off and reach the hole.</p></li>
+<li><video src="/video/shot.mp4" poster="/video/shot.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><h3>Shot</h3><p>Shoot from a distance before the defense closes in.</p></li>
+<li><video src="/video/super.mp4" poster="/video/super.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><h3>Super shot</h3><p>Fill the Super bar and fire your team’s own shot.</p></li>
+</ul></div></section>
+<section class="teamband"><div class="w"><h2>12 teams, each with its own skill</h2><p>Every team has its own fighters, skill and super shot. Which one is yours?</p><ul class="teams">
+<li style="--c:#ffd21f"><img src="/img/teams/volt.jpg" alt="" width="480" height="480" loading="lazy"><b>Volt Jackals</b></li>
+<li style="--c:#6f9dff"><img src="/img/teams/titan.jpg" alt="" width="480" height="480" loading="lazy"><b>Iron Titans</b></li>
+<li style="--c:#b98aff"><img src="/img/teams/nebula.jpg" alt="" width="480" height="480" loading="lazy"><b>Nebula Wraiths</b></li>
+<li style="--c:#ff7468"><img src="/img/teams/magma.jpg" alt="" width="480" height="480" loading="lazy"><b>Magma Rhinos</b></li>
+<li style="--c:#9fe3ff"><img src="/img/teams/frost.jpg" alt="" width="480" height="480" loading="lazy"><b>Frost Sentinels</b></li>
+<li style="--c:#7dff3a"><img src="/img/teams/toxic.jpg" alt="" width="480" height="480" loading="lazy"><b>Toxic Vipers</b></li>
+<li style="--c:#b7a4d8"><img src="/img/teams/reaper.jpg" alt="" width="480" height="480" loading="lazy"><b>Grave Reapers</b></li>
+<li style="--c:#ff9c3a"><img src="/img/teams/solar.jpg" alt="" width="480" height="480" loading="lazy"><b>Solar Paladins</b></li>
+<li style="--c:#5ee6ff"><img src="/img/teams/raven.jpg" alt="" width="480" height="480" loading="lazy"><b>Storm Ravens</b></li>
+<li style="--c:#e08a52"><img src="/img/teams/golem.jpg" alt="" width="480" height="480" loading="lazy"><b>Rust Golems</b></li>
+<li style="--c:#f06aba"><img src="/img/teams/lynx.jpg" alt="" width="480" height="480" loading="lazy"><b>Phantom Lynx</b></li>
+<li style="--c:#35cdb5"><img src="/img/teams/kraken.jpg" alt="" width="480" height="480" loading="lazy"><b>Abyss Krakens</b></li>
+</ul></div></section>
+<section><div class="w"><h2>5 arenas that change how you play</h2><ul class="arenas">
+<li><img src="/img/arenas/steel.webp" alt="" width="640" height="278" loading="lazy"><div><h3>Steel Cage</h3>The classic arena</div></li>
+<li><img src="/img/arenas/lunar.webp" alt="" width="640" height="278" loading="lazy"><div><h3>Lunar Pit</h3>Low gravity</div></li>
+<li><img src="/img/arenas/cryo.webp" alt="" width="640" height="278" loading="lazy"><div><h3>Cryo Rink</h3>Slippery ice</div></li>
+<li><img src="/img/arenas/dust.webp" alt="" width="640" height="278" loading="lazy"><div><h3>Dust Bowl</h3>Loose sand</div></li>
+<li><img src="/img/arenas/ember.webp" alt="" width="640" height="278" loading="lazy"><div><h3>Ember Forge</h3>Heavy gravity</div></li>
+</ul></div></section>
+<section class="teal"><div class="w modes"><div><h2>Play alone or together</h2><dl>
+<div><dt>2v2 Match</dt><dd>Two against two, with friends or computer players.</dd></div>
+<div><dt>1v1 Duel</dt><dd>You against one rival.</dd></div>
+<div><dt>3v3 Brawl</dt><dd>Three on each side. Up to 8 people can share one game and take turns.</dd></div>
+<div><dt>Cup</dt><dd>Beat three rival teams in a row.</dd></div>
+<div><dt>Training</dt><dd>No clock, no pressure.</dd></div>
+</dl><p>Friends on the same WiFi join from their own device with a code or a QR code. Matches against the computer work without internet. No ads and no account.</p></div><img src="/img/match-en.jpg" alt="A 2v2 match in Slamorb" width="1280" height="720" loading="lazy"></div></section>
 </main>
-<footer><span>Kontak: <a href="mailto:zalbiegames@gmail.com">zalbiegames@gmail.com</a></span></footer>
+<footer><div class="w"><img src="/img/zalbie-games-logo.svg" alt="Zalbie Games" width="203" height="80"><div><p>Questions or ideas? Write to us.</p><a href="mailto:zalbiegames@gmail.com">zalbiegames@gmail.com</a></div><a href="/games/slamorb/privacy/">Slamorb privacy policy</a></div></footer>
+<script>
+{const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.3});document.querySelectorAll('.moves video').forEach(v=>io.observe(v))}}
+</script>
 </body>
 </html>
